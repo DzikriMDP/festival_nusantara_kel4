@@ -137,7 +137,7 @@ class _DetailScreenState extends State<DetailScreen> {
                   child: Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 8),
                     child: ClipRRect(
-                      borderRadius: BorderRadius.circular(20),
+                      borderRadius: BorderRadius.circular(16),
                       child: Image.asset(
                         widget.festival.imageAsset,
                         width: double.infinity,
@@ -148,7 +148,10 @@ class _DetailScreenState extends State<DetailScreen> {
                           height: 300,
                           color: colorScheme.surfaceContainerHighest,
                           alignment: Alignment.center,
-                          child: const Icon(Icons.broken_image_outlined, size: 48),
+                          child: const Icon(
+                            Icons.broken_image_outlined,
+                            size: 48,
+                          ),
                         ),
                       ),
                     ),
@@ -186,8 +189,8 @@ class _DetailScreenState extends State<DetailScreen> {
                         child: Text(
                           widget.festival.name,
                           style: const TextStyle(
-                            fontSize: 22,
-                            fontWeight: FontWeight.bold,
+                            fontSize: 23,
+                            fontWeight: FontWeight.w700,
                           ),
                         ),
                       ),
@@ -218,7 +221,7 @@ class _DetailScreenState extends State<DetailScreen> {
                   ),
                   _buildInfoRow(
                     icon: Icons.category,
-                    iconColor: Colors.teal,
+                    iconColor: colorScheme.secondary,
                     label: 'Kategori',
                     value: widget.festival.category,
                   ),
@@ -227,10 +230,7 @@ class _DetailScreenState extends State<DetailScreen> {
                   const SizedBox(height: 12),
                   const Text(
                     'Deskripsi',
-                    style: TextStyle(
-                      fontSize: 16,
-                      fontWeight: FontWeight.bold,
-                    ),
+                    style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
                   ),
                   const SizedBox(height: 8),
                   Text(
@@ -250,10 +250,7 @@ class _DetailScreenState extends State<DetailScreen> {
                   const SizedBox(height: 8),
                   const Text(
                     'Galeri',
-                    style: TextStyle(
-                      fontSize: 16,
-                      fontWeight: FontWeight.bold,
-                    ),
+                    style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
                   ),
                   const SizedBox(height: 12),
                   SizedBox(
@@ -293,13 +290,15 @@ class _DetailScreenState extends State<DetailScreen> {
                                       color: colorScheme.onSurfaceVariant,
                                     ),
                                   ),
-                                  errorWidget: (context, url, error) => Container(
-                                    width: 132,
-                                    height: 108,
-                                    color: colorScheme.surfaceContainerHighest,
-                                    alignment: Alignment.center,
-                                    child: const Icon(Icons.error_outline),
-                                  ),
+                                  errorWidget: (context, url, error) =>
+                                      Container(
+                                        width: 132,
+                                        height: 108,
+                                        color:
+                                            colorScheme.surfaceContainerHighest,
+                                        alignment: Alignment.center,
+                                        child: const Icon(Icons.error_outline),
+                                      ),
                                 ),
                               ),
                             ),

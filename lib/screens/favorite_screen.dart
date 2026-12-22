@@ -71,8 +71,10 @@ class _FavoriteScreenState extends State<FavoriteScreen> {
                     const SizedBox(height: 16),
                     FilledButton(
                       onPressed: () {
-                        Navigator.pushNamed(context, '/signin')
-                            .then((_) => _loadFavoriteFestivals());
+                        Navigator.pushNamed(
+                          context,
+                          '/signin',
+                        ).then((_) => _loadFavoriteFestivals());
                       },
                       child: const Text('Sign In'),
                     ),
@@ -81,43 +83,43 @@ class _FavoriteScreenState extends State<FavoriteScreen> {
               ),
             )
           : _favoriteFestivals.isEmpty
-              ? Center(
-                  child: Padding(
-                    padding: const EdgeInsets.all(24),
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Icon(
-                          Icons.favorite_border,
-                          size: 48,
-                          color: colorScheme.onSurfaceVariant,
-                        ),
-                        const SizedBox(height: 12),
-                        const Text(
-                          'Belum ada festival yang ditambahkan ke favorit.',
-                          textAlign: TextAlign.center,
-                        ),
-                      ],
+          ? Center(
+              child: Padding(
+                padding: const EdgeInsets.all(24),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Icon(
+                      Icons.favorite_border,
+                      size: 48,
+                      color: colorScheme.onSurfaceVariant,
                     ),
-                  ),
-                )
-              : GridView.builder(
-                  padding: const EdgeInsets.all(8),
-                  gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                    crossAxisCount: 2,
-                    childAspectRatio: 0.85,
-                    crossAxisSpacing: 4,
-                    mainAxisSpacing: 4,
-                  ),
-                  itemCount: _favoriteFestivals.length,
-                  itemBuilder: (context, index) {
-                    final festival = _favoriteFestivals[index];
-                    return FestivalCard(
-                      festival: festival,
-                      onReturn: _loadFavoriteFestivals,
-                    );
-                  },
+                    const SizedBox(height: 12),
+                    const Text(
+                      'Belum ada festival yang ditambahkan ke favorit.',
+                      textAlign: TextAlign.center,
+                    ),
+                  ],
                 ),
+              ),
+            )
+          : GridView.builder(
+              padding: const EdgeInsets.fromLTRB(12, 8, 12, 16),
+              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                crossAxisCount: 2,
+                childAspectRatio: 0.78,
+                crossAxisSpacing: 8,
+                mainAxisSpacing: 8,
+              ),
+              itemCount: _favoriteFestivals.length,
+              itemBuilder: (context, index) {
+                final festival = _favoriteFestivals[index];
+                return FestivalCard(
+                  festival: festival,
+                  onReturn: _loadFavoriteFestivals,
+                );
+              },
+            ),
     );
   }
 }

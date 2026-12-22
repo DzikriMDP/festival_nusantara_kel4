@@ -20,9 +20,11 @@ class _SearchScreenState extends State<SearchScreen> {
     final query = _searchController.text.trim().toLowerCase();
     setState(() {
       _filteredFestivals = festivalList.where((festival) {
-        final matchesCategory = _selectedCategory == 'Semua' ||
+        final matchesCategory =
+            _selectedCategory == 'Semua' ||
             festival.category == _selectedCategory;
-        final matchesQuery = query.isEmpty ||
+        final matchesQuery =
+            query.isEmpty ||
             festival.name.toLowerCase().contains(query) ||
             festival.location.toLowerCase().contains(query);
         return matchesCategory && matchesQuery;
@@ -64,14 +66,17 @@ class _SearchScreenState extends State<SearchScreen> {
                       )
                     : null,
                 filled: true,
-                fillColor: colorScheme.surfaceContainerHighest.withValues(alpha: 0.6),
+                fillColor: colorScheme.surfaceContainerLow,
                 border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(12),
+                  borderRadius: BorderRadius.circular(14),
                   borderSide: BorderSide.none,
                 ),
                 focusedBorder: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(12),
-                  borderSide: BorderSide(color: colorScheme.primary, width: 1.5),
+                  borderRadius: BorderRadius.circular(14),
+                  borderSide: BorderSide(
+                    color: colorScheme.primary,
+                    width: 1.5,
+                  ),
                 ),
                 contentPadding: const EdgeInsets.symmetric(
                   horizontal: 16,
@@ -126,7 +131,9 @@ class _SearchScreenState extends State<SearchScreen> {
                           const SizedBox(height: 4),
                           Text(
                             'Coba kata kunci atau pilih kategori lain.',
-                            style: TextStyle(color: colorScheme.onSurfaceVariant),
+                            style: TextStyle(
+                              color: colorScheme.onSurfaceVariant,
+                            ),
                             textAlign: TextAlign.center,
                           ),
                         ],
@@ -150,8 +157,8 @@ class _SearchScreenState extends State<SearchScreen> {
                         },
                         child: Card(
                           margin: const EdgeInsets.symmetric(
-                            horizontal: 16,
-                            vertical: 4,
+                            horizontal: 12,
+                            vertical: 5,
                           ),
                           child: Row(
                             crossAxisAlignment: CrossAxisAlignment.center,
@@ -169,13 +176,13 @@ class _SearchScreenState extends State<SearchScreen> {
                                       fit: BoxFit.cover,
                                       errorBuilder: (context, error, _) =>
                                           Container(
-                                        color:
-                                            colorScheme.surfaceContainerHighest,
-                                        alignment: Alignment.center,
-                                        child: const Icon(
-                                          Icons.broken_image_outlined,
-                                        ),
-                                      ),
+                                            color: colorScheme
+                                                .surfaceContainerHighest,
+                                            alignment: Alignment.center,
+                                            child: const Icon(
+                                              Icons.broken_image_outlined,
+                                            ),
+                                          ),
                                     ),
                                   ),
                                 ),

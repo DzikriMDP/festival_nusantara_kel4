@@ -12,21 +12,23 @@ void main() => runApp(const FestivalNusantaraApp());
 class FestivalNusantaraApp extends StatelessWidget {
   const FestivalNusantaraApp({super.key});
 
-  static const Color _terracottaPrimary = Color(0xFFB33F2B);
-  static const Color _goldAccent = Color(0xFFC8963E);
-  static const Color _warmCreamSurface = Color(0xFFFAF3EB);
-  static const Color _warmCardSurface = Color(0xFFFFFBF6);
+  static const Color _terracottaPrimary = Color(0xFFA84432);
+  static const Color _goldAccent = Color(0xFFB8873F);
+  static const Color _warmCreamSurface = Color(0xFFF7F5F0);
+  static const Color _warmCardSurface = Color(0xFFFFFEFC);
 
   @override
   Widget build(BuildContext context) {
-    final colorScheme = ColorScheme.fromSeed(
-      seedColor: _terracottaPrimary,
-    ).copyWith(
-      primary: _terracottaPrimary,
-      secondary: _goldAccent,
-      surface: _warmCreamSurface,
-      surfaceContainerLow: _warmCardSurface,
-    );
+    final colorScheme = ColorScheme.fromSeed(seedColor: _terracottaPrimary)
+        .copyWith(
+          primary: _terracottaPrimary,
+          secondary: _goldAccent,
+          surface: _warmCreamSurface,
+          surfaceContainerLow: _warmCardSurface,
+          onSurface: const Color(0xFF292B28),
+          onSurfaceVariant: const Color(0xFF696B66),
+          outlineVariant: const Color(0xFFE5E1DA),
+        );
 
     return MaterialApp(
       debugShowCheckedModeBanner: false,
@@ -39,14 +41,62 @@ class FestivalNusantaraApp extends StatelessWidget {
           backgroundColor: _warmCreamSurface,
           foregroundColor: _terracottaPrimary,
           iconTheme: const IconThemeData(color: _terracottaPrimary),
+          elevation: 0,
+          scrolledUnderElevation: 0,
+          titleSpacing: 20,
           titleTextStyle: const TextStyle(
             color: _terracottaPrimary,
             fontSize: 20,
-            fontWeight: FontWeight.bold,
+            fontWeight: FontWeight.w700,
           ),
         ),
-        cardTheme: const CardThemeData(
+        cardTheme: CardThemeData(
           color: _warmCardSurface,
+          elevation: 1,
+          shadowColor: const Color(0x1A292B28),
+          surfaceTintColor: Colors.transparent,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(14),
+            side: const BorderSide(color: Color(0xFFECE8E1)),
+          ),
+        ),
+        inputDecorationTheme: InputDecorationTheme(
+          filled: true,
+          fillColor: _warmCardSurface,
+          contentPadding: const EdgeInsets.symmetric(
+            horizontal: 16,
+            vertical: 15,
+          ),
+          border: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(12),
+            borderSide: const BorderSide(color: Color(0xFFE5E1DA)),
+          ),
+          enabledBorder: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(12),
+            borderSide: const BorderSide(color: Color(0xFFE5E1DA)),
+          ),
+          focusedBorder: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(12),
+            borderSide: const BorderSide(color: _terracottaPrimary, width: 1.5),
+          ),
+        ),
+        filledButtonTheme: FilledButtonThemeData(
+          style: FilledButton.styleFrom(
+            minimumSize: const Size(48, 48),
+            padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(12),
+            ),
+          ),
+        ),
+        outlinedButtonTheme: OutlinedButtonThemeData(
+          style: OutlinedButton.styleFrom(
+            minimumSize: const Size(48, 48),
+            padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(12),
+            ),
+          ),
         ),
       ),
       home: const MainScreen(),
@@ -84,40 +134,39 @@ class _MainScreenState extends State<MainScreen> {
 
     return Scaffold(
       body: _children[_currentIndex],
-      bottomNavigationBar: Theme(
-        data: Theme.of(context).copyWith(
-          canvasColor: const Color(0xFFF3E6D8),
-        ),
-        child: BottomNavigationBar(
-          type: BottomNavigationBarType.fixed,
-          currentIndex: _currentIndex,
-          onTap: (index) {
-            setState(() {
-              _currentIndex = index;
-            });
-          },
-          items: const [
-            BottomNavigationBarItem(
-              icon: Icon(Icons.home),
-              label: 'Home',
-            ),
-            BottomNavigationBarItem(
-              icon: Icon(Icons.search),
-              label: 'Search',
-            ),
-            BottomNavigationBarItem(
-              icon: Icon(Icons.favorite),
-              label: 'Favorite',
-            ),
-            BottomNavigationBarItem(
-              icon: Icon(Icons.person),
-              label: 'Profile',
-            ),
-          ],
-          selectedItemColor: colorScheme.primary,
-          unselectedItemColor: colorScheme.onSurfaceVariant,
-          showUnselectedLabels: true,
-        ),
+      bottomNavigationBar: NavigationBar(
+        height: 72,
+        backgroundColor: colorScheme.surfaceContainerLow,
+        indicatorColor: colorScheme.primary.withValues(alpha: 0.12),
+        selectedIndex: _currentIndex,
+        onDestinationSelected: (index) {
+          setState(() {
+            _currentIndex = index;
+          });
+        },
+        labelBehavior: NavigationDestinationLabelBehavior.alwaysShow,
+        destinations: const [
+          NavigationDestination(
+            icon: Icon(Icons.home_outlined),
+            selectedIcon: Icon(Icons.home_rounded),
+            label: 'Home',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.search),
+            selectedIcon: Icon(Icons.search_rounded),
+            label: 'Search',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.favorite_border),
+            selectedIcon: Icon(Icons.favorite),
+            label: 'Favorite',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.person_outline),
+            selectedIcon: Icon(Icons.person),
+            label: 'Profile',
+          ),
+        ],
       ),
     );
   }
